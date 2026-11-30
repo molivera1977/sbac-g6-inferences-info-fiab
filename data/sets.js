@@ -1,7 +1,7 @@
 /* Grade 6 Reading Practice: Make and Support Inferences, Informational Texts.
    BUILT by tools/build_data.py from drafts/*.md. Do not edit by hand: change the draft, then run
    python3 tools/build_data.py (and python3 -E tools/check_drafts.py).
-   drafts fingerprint: 545b45a4a363 */
+   drafts fingerprint: 130e86b94196 */
 window.SETS = {
  "W": {
   "passages": [
@@ -208,7 +208,7 @@ window.SETS = {
     "hint": "Look at what the person does, says and feels. Those are your clues.",
     "choices": [
      {
-      "t": "Otto enjoyed the beautiful scenery, but he was most excited about riding the rapids.",
+      "t": "Otto enjoyed working with his uncle, but he was most excited about riding the rapids.",
       "why": "The rapids almost sank the boat. The text never says he was excited about them."
      },
      {
@@ -238,33 +238,33 @@ window.SETS = {
     "hint": "You need two. Each one must prove the idea by itself.",
     "pieces": [
      {
-      "t": "Otto could carry only about 50 pounds (23 kilograms) at a time.",
-      "why": "This tells how much Otto could carry. It does not show that he kept going."
+      "t": "Steps had been cut into the snow and ice up the steepest part of the climb. People called them the Golden Stairs.",
+      "why": "This tells about the steps cut into the snow and ice. It does not show what Otto did."
      },
      {
-      "t": "So he climbed the pass again and again, about 40 times in all.",
-      "why": "Yes! Otto climbed the pass about 40 times, and every time a storm stopped him, he started again as soon as it passed. Each section proves the inference by itself."
+      "t": "From the top of the pass, Otto could see snowy peaks stretching for miles.",
+      "why": "This tells what Otto saw from the top of the pass. It is about sightseeing, not about sticking with a hard job."
      },
      {
-      "t": "Some days, howling winds and deep snow kept him in his tent. As soon as each storm passed, he started climbing again.",
-      "why": "Yes! Otto climbed the pass about 40 times, and every time a storm stopped him, he started again as soon as it passed. Each section proves the inference by itself."
+      "t": "\"The glaciers glowed blue in the morning sun,\" he said. \"I had never seen anything so beautiful.\"",
+      "why": "This shows that Otto loved the view. It is about sightseeing, not about sticking with a hard job."
      },
      {
-      "t": "In the spring, the two men built a wooden boat at Lake Bennett.",
-      "why": "This tells what the two men built in the spring. It does not show Otto sticking with a hard job."
+      "t": "Otto could carry only about 50 pounds (23 kilograms) at a time. So he climbed the pass again and again, about 40 times in all.",
+      "why": "Yes! Otto could carry only a small load, so he climbed the pass about 40 times, and every time a storm passed, he started climbing again. Each section proves the inference by itself."
      },
      {
-      "t": "When the ice melted, they floated more than 500 miles (800 kilometers) down the Yukon River.",
-      "why": "This tells how far the river trip was. It does not show that Otto was determined."
+      "t": "Some days, howling winds and deep snow kept him in his tent.",
+      "why": "This tells about days when storms kept Otto in his tent. By itself, it does not show him keep going."
      },
      {
-      "t": "\"Building our boat was fun,\" Otto said, \"but all I could think about was gold.\"",
-      "why": "This shows what Otto wanted most. It does not show him sticking with a hard job when it got tough."
+      "t": "As soon as each storm passed, he started climbing again.",
+      "why": "Yes! Otto could carry only a small load, so he climbed the pass about 40 times, and every time a storm passed, he started climbing again. Each section proves the inference by itself."
      }
     ],
     "answer": [
-     1,
-     2
+     3,
+     5
     ]
    },
    {
@@ -679,7 +679,7 @@ window.SETS = {
     "hint": "Look at what the person does, says and feels. Those are your clues.",
     "choices": [
      {
-      "t": "Nora enjoyed riding the train to Washington, but she was most excited about seeing the new president.",
+      "t": "Nora enjoyed painting her cloth banner herself, but she was most excited about seeing the new president.",
       "why": "The text says a new president took office the day after the parade, but it never says Nora wanted to see him."
      },
      {
@@ -709,12 +709,12 @@ window.SETS = {
     "hint": "You need two. Each one must prove the idea by itself.",
     "pieces": [
      {
-      "t": "That afternoon, more than 5,000 marchers lined up near the Capitol and set off down Pennsylvania Avenue. Bands played, floats rolled past, and college women marched in caps and gowns.",
-      "why": "This tells where the parade started and what it looked like. It does not show what Nora did."
+      "t": "That afternoon, more than 5,000 marchers lined up near the Capitol and set off down Pennsylvania Avenue.",
+      "why": "This tells where the parade started. It does not show what Nora did."
      },
      {
-      "t": "\"The music made my feet want to dance,\" Nora said later.",
-      "why": "This shows what Nora liked about the parade. It does not show that she was brave."
+      "t": "Bands played, floats rolled past, and college women marched in caps and gowns. \"The music made my feet want to dance,\" Nora said later.",
+      "why": "This tells what Nora saw and heard, and how much she liked the music. It is about the sights of the parade, not about being brave."
      },
      {
       "t": "Near Fifth Street, the parade came to a sudden stop. Thousands of spectators, mostly men, had pushed into the street, shouting and jeering.",
@@ -786,8 +786,8 @@ window.SETS = {
     "hint": "Read the whole paragraph. Which choice tells what all the sentences are about?",
     "choices": [
      {
-      "t": "The president in 1809 thought the canal was madness.",
-      "why": "That is one detail. A summary tells about the whole paragraph, not one part."
+      "t": "DeWitt Clinton got the state to pay for the canal.",
+      "why": "This is true, but it is from a different part of the text. The paragraph you read does not tell about Clinton."
      },
      {
       "t": "Two presidents refused to help pay for the canal.",
@@ -843,8 +843,8 @@ window.SETS = {
      "q": "Which of these inferences about Harriet's brothers and their escape is supported by the text?",
      "choices": [
       {
-       "t": "The brothers were caught and taken back to the farm.",
-       "why": "The text says the brothers got all the way to Canada. No one caught them. Answer first. Then find the proof."
+       "t": "The brothers turned back on their Christmas escape.",
+       "why": "Two brothers did turn back on Harriet's first escape, in 1849. On the Christmas escape, the brothers did not turn back. Answer first. Then find the proof."
       },
       {
        "t": "The brothers reached a place where no one could sell them.",
@@ -865,8 +865,8 @@ window.SETS = {
      "q": "Which sentence from the text **best** supports your answer in part A?",
      "choices": [
       {
-       "t": "\"Three of her brothers had been advertised for sale.\"",
-       "why": "This tells why Harriet came back for her brothers. It does not tell how their escape ended."
+       "t": "\"The brothers soon turned back.\"",
+       "why": "This tells about Harriet's first escape, in 1849. It does not tell how the Christmas escape ended."
       },
       {
        "t": "\"She was waiting for her sons to come for Christmas.\"",
@@ -906,8 +906,8 @@ window.SETS = {
       "why": "Yes! The whole text tells how Harriet came back to Maryland just before Christmas and led her brothers north, night by night, until they were free. This fits every part."
      },
      {
-      "t": "Harriet Tubman tested whether a group could travel safely in the cold rain.",
-      "why": "It was cold and rainy, but that is one detail. The text never says the group was testing anything."
+      "t": "Harriet Tubman made the whole trip north without any help from other people.",
+      "why": "This says too much. Their father brought food, and Thomas Garrett paid for a carriage. The group had help along the way."
      }
     ],
     "answer": 2
@@ -926,8 +926,8 @@ window.SETS = {
       "why": "This tells how Harriet told her brothers to get ready. It does not show how they felt about their mother."
      },
      {
-      "t": "\"He slipped the food inside the door.\"",
-      "why": "This tells how their father brought them food. It does not show how the brothers felt."
+      "t": "\"She kept looking down the road for them.\"",
+      "why": "This tells what their mother did while she waited. It does not show how the brothers felt."
      },
      {
       "t": "\"With tears in their eyes, they watched her.\"",
@@ -1166,7 +1166,7 @@ window.SETS = {
       "why": "Yes! Edna loved her long flights alone, but from her letter to her sister to her last words, she cared most about showing what women could do."
      },
      {
-      "t": "Edna enjoyed landing in big cities like Detroit, but she was most excited about ferrying fighter planes.",
+      "t": "Edna enjoyed her family's wheat farm in Iowa, but she was most excited about ferrying fighter planes.",
       "why": "Edna did ferry a fighter plane, but the text never says that this was what excited her most."
      }
     ],
@@ -1182,10 +1182,6 @@ window.SETS = {
     "pick": 2,
     "layout": "list",
     "pieces": [
-     {
-      "t": "After Edna earned her wings, she ferried, or delivered, brand-new airplanes from factories to air bases across the country.",
-      "why": "This tells what Edna's job was. It does not show how carefully she did it."
-     },
      {
       "t": "\"I saw the Bryce Canyon from ten thousand feet,\" she said. \"It looked like a giant had carved it with a spoon.\"",
       "why": "This shows Edna was amazed by the view. It is about sightseeing, not about being careful."
@@ -1205,11 +1201,15 @@ window.SETS = {
      {
       "t": "\"The sky does not give second chances,\" she explained. \"So I never skipped a single step on my checklist.\"",
       "why": "Yes! Edna inspected her airplane before every takeoff, and she never skipped a step on her checklist. Each section proves the inference by itself."
+     },
+     {
+      "t": "In the fall of 1944, Edna was ferrying a fighter plane across the Mojave Desert when the engine began to cough.",
+      "why": "This tells where Edna was flying when her engine began to cough. It does not show that she was careful."
      }
     ],
     "answer": [
-     4,
-     5
+     3,
+     4
     ]
    },
    {
@@ -1297,8 +1297,8 @@ window.SETS = {
       "why": "Yes! Chinese characters did not fit the Korean language, like a song played on the wrong instrument. That is why letters made for Korean were needed. Answer first. Then find the proof."
      },
      {
-      "t": "\"A learner who knew those few shapes could combine them into any syllable.\"",
-      "why": "This tells how the new letters worked after they were made. It does not show the problem that made them necessary."
+      "t": "\"The letter for the G sound, for example, looks like the back of the tongue rising to touch the roof of the mouth.\"",
+      "why": "This is true, but it tells how one new letter was shaped. It tells about the new letters, not the problem that made them necessary."
      }
     ],
     "answer": 2
@@ -1367,8 +1367,8 @@ window.SETS = {
       "why": "This says too much. The text tells about one city on a mountain. It never says every Inca city was built that way."
      },
      {
-      "t": "The expedition tested whether a new trail could carry travelers to the ruins.",
-      "why": "The team did follow a new trail, but that is one detail. The text never says the team was testing the trail."
+      "t": "The expedition searched the river valley for rare living things.",
+      "why": "A naturalist did go along, but the text says Bingham hoped to find a lost city. It never says the team searched for rare living things."
      },
      {
       "t": "The expedition reached an ancient stone city with help from local people.",
@@ -1390,8 +1390,8 @@ window.SETS = {
     "stem": "Which sentence from the text **best** supports the idea that the people who lived on the mountain were kind to their visitors?",
     "choices": [
      {
-      "t": "\"That evening, a farmer named Melchor Arteaga came to their camp.\"",
-      "why": "This tells how Bingham met his guide, who wanted extra pay. It does not show the families' kindness."
+      "t": "\"The water was delicious, he wrote, and the view from the hut was magnificent.\"",
+      "why": "This tells what Bingham thought of the water and the view. It does not show what the families did for their visitors."
      },
      {
       "t": "\"For about four years, they had planted crops on old stone terraces there.\"",
@@ -1619,7 +1619,7 @@ window.SETS = {
     "stem": "Which sentence **best** summarizes the central idea of the text?",
     "choices": [
      {
-      "t": "Russell enjoyed climbing the cathedral tower, but he was most excited about driving at night while shells burst.",
+      "t": "Russell enjoyed reading his cousin's letter, but he was most excited about driving at night while shells burst.",
       "why": "Russell did drive while shells burst, but he wrote that he was more frightened than he had ever been. Being scared is not the same as being excited."
      },
      {
@@ -1631,8 +1631,8 @@ window.SETS = {
       "why": "Yes! Russell loved working on the ambulance, but he grinned all the way back to his ambulance when he heard his soldiers would live, and his letters home came to say more and more about the men he carried."
      },
      {
-      "t": "Russell enjoyed exploring the sights of Paris, but he was most excited about studying astronomy in Georgia.",
-      "why": "Russell did explore Paris, but he left his astronomy classes to go to France."
+      "t": "Russell enjoyed using his fishing rod back home, but he was most excited about studying astronomy in Georgia.",
+      "why": "Russell sold his fishing rod to help pay for the voyage, and he left his astronomy classes to go to France. The text never says either one excited him most."
      }
     ],
     "answer": 2
@@ -1723,8 +1723,8 @@ window.SETS = {
     "stem": "Which sentence **best** summarizes the paragraph?",
     "choices": [
      {
-      "t": "In 1861, a telegraph line finally reached California.",
-      "why": "That is one detail. A summary tells what the whole paragraph is about, from the first wires to the line to California."
+      "t": "Congress waited five years before paying for a telegraph line.",
+      "why": "This is true, but it is from a different part of the text. This paragraph tells what happened after the first line was built."
      },
      {
       "t": "Big cities got far more telegraph offices than small towns.",
@@ -1782,8 +1782,8 @@ window.SETS = {
        "why": "The singers gave their first earnings to families hurt by a fire and carried the rest home to Fisk. The text never says they kept the money. Answer first. Then find the proof."
       },
       {
-       "t": "The singers were the first choir ever to sing for a president.",
-       "why": "They did sing for the president, but the text never says no choir had done it before. Answer first. Then find the proof."
+       "t": "The singers saved the AMA from running out of money.",
+       "why": "The text never says the AMA was running out of money. It says the AMA was ready to give up on the school. Answer first. Then find the proof."
       },
       {
        "t": "The singers kept their school from closing its doors.",
@@ -1804,12 +1804,12 @@ window.SETS = {
        "why": "This tells about one small crowd early in the tour. It does not tell how the tour ended."
       },
       {
-       "t": "\"'We did not dream of ever using them in public,' Sheppard said.\"",
-       "why": "This tells how the singers first felt about the spirituals. It does not tell what happened to their school."
+       "t": "\"Later, the singers sailed to Europe and earned even more.\"",
+       "why": "This tells that the singers earned more money in Europe. It does not tell what happened to their school."
       },
       {
-       "t": "\"The president welcomed them, and they sang the spiritual 'Go Down, Moses' for him.\"",
-       "why": "This tells about one visit in Washington. It does not show what the tour did for Fisk."
+       "t": "\"The AMA was ready to give up on it.\"",
+       "why": "This tells about the AMA before the tour began. It does not tell how the tour turned out."
       },
       {
        "t": "\"With that money, Fisk was able to stay open and keep teaching.\"",
@@ -1832,8 +1832,8 @@ window.SETS = {
       "why": "This says too much. The spirituals moved many crowds, but the text never compares them with every other song in America."
      },
      {
-      "t": "The tour tested whether students could travel without a grown-up leader.",
-      "why": "The school's treasurer led the choir the whole way. The text never says the tour was meant to test anything."
+      "t": "The tour was welcomed warmly in every town from the start.",
+      "why": "This says too much. Some hotels refused to let the singers stay, and few people came to their first shows."
      },
      {
       "t": "The tour succeeded once the singers shared their people's old songs.",
@@ -2102,7 +2102,7 @@ window.SETS = {
     "stem": "Which sentence **best** summarizes the central idea of the text?",
     "choices": [
      {
-      "t": "Stan enjoyed exploring the mountains of Idaho, but he was most excited about fighting the forest fire.",
+      "t": "Stan enjoyed the evening classes at camp, but he was most excited about fighting the forest fire.",
       "why": "Stan did help fight the fire, but he said he was \"scared stiff.\" The text never says the fire was what excited him most."
      },
      {
@@ -2114,7 +2114,7 @@ window.SETS = {
       "why": "This switches the two ideas. Stan called the classes a surprise, not the reason he went."
      },
      {
-      "t": "Stan enjoyed swimming in glacial lakes, but he was most excited about learning to operate a truck.",
+      "t": "Stan enjoyed getting stronger and healthier at camp, but he was most excited about learning to operate a truck.",
       "why": "Stan did learn to operate a truck, but the text never says the truck was what excited him most."
      }
     ],
@@ -2178,8 +2178,8 @@ window.SETS = {
       "why": "Yes! A fake stamp is a copy. The makers made the plates hard to prepare on purpose, so that no one could make fake ones. This sentence proves the inference by itself."
      },
      {
-      "t": "The Treasury held a design competition, and about 2,600 people submitted entries, but none of them was judged suitable.",
-      "why": "This is true, but it tells how the government looked for a good design. It does not prove that the makers wanted the stamp to be hard to copy."
+      "t": "Instead, the stamp makers used a portrait of the young Queen Victoria, engraved by Charles Heath and his son Frederick.",
+      "why": "This is true, but it tells whose picture the makers put on the stamp. It does not prove that they wanted the stamp to be hard to copy."
      },
      {
       "t": "Each stamp carried two small corner letters showing its place on the sheet, so a forger would have had to imitate 240 different stamps.",
@@ -2233,8 +2233,8 @@ window.SETS = {
     "stem": "Which sentence from the text **best** supports why a new postage plan was needed?",
     "choices": [
      {
-      "t": "\"In 1839, people in Britain had mailed about 76 million letters.\"",
-      "why": "This tells how many letters people mailed. It does not show a problem with the way letters were paid for."
+      "t": "\"He proposed one low, uniform rate for the entire country, calculated by a letter's weight instead of its distance.\"",
+      "why": "This is true, but it tells what Hill wanted to do. It describes the new plan, not the problem that made a new plan necessary."
      },
      {
       "t": "\"The mail produced a profit for the government, and a penny letter would earn far less than a letter that cost a shilling.\"",
@@ -2266,15 +2266,15 @@ window.SETS = {
       },
       {
        "t": "The crew showed that the ancient way of finding islands worked.",
-       "why": "Yes! Mau found the islands with no instruments at all, so the old way worked. Answer first. Then find the proof."
+       "why": "Yes! Mau found the islands with no instruments at all. Answer first. Then find the proof."
       },
       {
        "t": "The crew needed a modern sailboat to find the way.",
        "why": "A sailboat did follow the canoe, but only in case of trouble. Mau found the way by himself."
       },
       {
-       "t": "The crew showed that old canoes were safer than modern boats.",
-       "why": "The crew reached Tahiti, but the text never compares how safe old canoes and modern boats are. This claims more than the text shows."
+       "t": "The crew showed that Hawaiian navigators still knew the old ways.",
+       "why": "The text says that by then no Hawaiian knew the old ways of finding islands far out at sea, so the society asked Mau, from Micronesia, for help."
       }
      ],
      "answer": 1
@@ -2283,8 +2283,8 @@ window.SETS = {
      "q": "Which sentence from the text **best** supports your answer in part A?",
      "choices": [
       {
-       "t": "\"The builders used modern materials such as plywood and fiberglass, but they followed the shape of the old canoes.\"",
-       "why": "This tells how the canoe was built. It does not compare how safe old canoes and modern boats are, and it does not show how the trip turned out."
+       "t": "\"Many Hawaiians disagreed, because their old chants told of voyagers who sailed back and forth between Hawaii and Tahiti.\"",
+       "why": "This tells what many Hawaiians believed before the voyage. It does not tell what the crew showed."
       },
       {
        "t": "\"In his view, canoes had been blown off course by storms and landed on new islands by accident.\"",
@@ -2292,7 +2292,7 @@ window.SETS = {
       },
       {
        "t": "\"The crew had shown that ancient Polynesians could have found distant islands on purpose.\"",
-       "why": "Yes! This tells the result: the old way could find islands on purpose. Part B is your Detail. It proves your Part A answer."
+       "why": "Yes! This tells the result of the voyage. Part B is your Detail. It proves your Part A answer."
       },
       {
        "t": "\"A modern sailboat followed at a distance in case of trouble.\"",
@@ -2315,8 +2315,8 @@ window.SETS = {
       "why": "The text never says where all Polynesians came from. This claims more than the text shows."
      },
      {
-      "t": "The voyage tested whether a canoe could sail faster than modern sailboats.",
-      "why": "The sailboat followed only in case of trouble. The text never says the voyage was a race."
+      "t": "The voyage carried seedlings and animals to start new homes on Tahiti.",
+      "why": "The crew did pack seedlings, a pig, a dog and a chicken, but the text never says they were meant to start new homes on Tahiti."
      },
      {
       "t": "The voyage tested whether the old way of navigating could find islands.",
@@ -2342,16 +2342,16 @@ window.SETS = {
       "why": "This tells how a star can show a direction. It does not show that Mau knew the sky would change."
      },
      {
-      "t": "\"Rain squalls came and went, and clouds hid the stars for days at a time.\"",
-      "why": "This shows the sky was hard to see, but it does not show that Mau knew ahead of time that the stars would change."
+      "t": "\"Mau was a master of wayfinding, and he could read the stars, the waves and the wind the way other people read a map.\"",
+      "why": "This shows that Mau knew a great deal about the stars. It does not show that he knew the sky would change during this voyage."
      },
      {
       "t": "\"Before the trip, the navigator had studied the southern sky in a planetarium in Honolulu.\"",
       "why": "Yes! Mau studied the southern stars before he left, so he knew he would need them south of the equator."
      },
      {
-      "t": "\"Even so, Mau kept track of how far and how fast they had traveled.\"",
-      "why": "This shows Mau kept going when the stars were hidden. It does not show that he knew the sky would change."
+      "t": "\"Then the canoe crossed the equator, and behind them the North Star sank out of sight.\"",
+      "why": "This shows that the night sky did change after the canoe crossed the equator. It does not show that Mau knew ahead of time that it would."
      }
     ],
     "answer": 2
@@ -2572,8 +2572,8 @@ window.SETS = {
        "why": "This tells how the crowds felt about Van. It does not show why the pianists came to Moscow."
       },
       {
-       "t": "\"When he finished, the people in the hall stood and clapped for eight minutes.\"",
-       "why": "This tells how the crowd cheered for one pianist. It does not show what the contest was for."
+       "t": "\"As a teenager, he moved to New York City to study at Juilliard, a famous music school, and at 19 he won a major prize there.\"",
+       "why": "This tells where Van studied music as a teenager. It does not show what the contest in Moscow was for."
       }
      ],
      "answer": 1
@@ -2672,8 +2672,8 @@ window.SETS = {
       "why": "Yes! Harrison found a way to keep the clock steady in any temperature. This sentence proves the inference by itself."
      },
      {
-      "t": "It promised up to 20,000 British pounds, a fortune at the time, for a method that worked within half a degree.",
-      "why": "This tells about the prize that Parliament offered. It does not prove what Harrison wanted his clocks to do."
+      "t": "Over the next five years, Harrison built his first sea clock, now called H1, probably with help from his brother James.",
+      "why": "This is true, but it tells how long Harrison worked on his first sea clock and who may have helped. It does not prove that he wanted his clocks to keep working in any weather."
      }
     ],
     "answer": [
@@ -2731,8 +2731,8 @@ window.SETS = {
       "why": "This tells about the prize. It does not show the problem that made the prize necessary."
      },
      {
-      "t": "\"Edmond Halley, the Astronomer Royal, sent him to George Graham, a famous clockmaker, who lent him money without charging interest.\"",
-      "why": "This tells who helped Harrison. It does not show why a new tool was needed."
+      "t": "\"If a navigator knew the exact time at his home port and compared it with noon at sea, the difference would reveal his longitude.\"",
+      "why": "This tells how knowing the exact time could help a navigator find longitude. It tells how the problem could be solved, not why a new tool was needed."
      }
     ],
     "answer": 1
@@ -2747,12 +2747,12 @@ window.SETS = {
      "q": "Which of these inferences about Beebe, Barton and the bathysphere is supported by the text?",
      "choices": [
       {
-       "t": "The divers showed that the bathysphere was safe for any scientist.",
-       "why": "Two other scientists did make one dive, but the text says the dives were dangerous. It never says the ball was safe for every scientist. Answer first. Then find the proof."
+       "t": "The divers showed that nets could bring up living deep-sea animals.",
+       "why": "The text says the animals that came up in nets were often crushed, torn or dead. Answer first. Then find the proof."
       },
       {
        "t": "The divers showed that deep-sea creatures could be studied up close.",
-       "why": "Yes! Beebe watched glowing fish swim past the window, alive in their own home, and no scientist had done that before. Answer first. Then find the proof."
+       "why": "Yes! Beebe saw glowing fish swim past the window, and no scientist had done that before. Answer first. Then find the proof."
       },
       {
        "t": "The divers relied on the crew above to describe the fish.",
@@ -2769,8 +2769,8 @@ window.SETS = {
      "q": "Which sentence from the text **best** supports your answer in part A?",
      "choices": [
       {
-       "t": "\"Gloria Hollister and John Tee-Van descended to 410 feet (125 meters), the deepest any woman had ever gone.\"",
-       "why": "This tells about one dive by two other scientists. It does not show that the ball was safe for everyone, and it does not tell how the dives turned out."
+       "t": "\"For a long time, scientists could study deep-sea animals only by dragging nets through the dark water.\"",
+       "why": "This tells how scientists studied deep-sea animals before the dives. It does not tell how the dives turned out."
       },
       {
        "t": "\"A telephone line ran up to the ship, where Gloria Hollister, a scientist on Beebe's team, recorded every observation Beebe described.\"",
@@ -2801,8 +2801,8 @@ window.SETS = {
       "why": "Yes! The whole text tells how Beebe went down in the ball, deeper and deeper, until he could watch deep-sea animals alive in their own home."
      },
      {
-      "t": "The dives tested whether the bathysphere could stay down half an hour.",
-      "why": "Beebe wanted to stay half an hour, but the captain allowed only a few minutes. That was one wish on one dive, not what the whole text is about."
+      "t": "The dives were a race to reach the deepest part of the ocean.",
+      "why": "The dives did go deeper and deeper, but the text never says they were a race. It also never says they reached the deepest part of the ocean."
      },
      {
       "t": "The dives were planned to catch rare deep-sea fish for a zoo.",
@@ -2824,8 +2824,8 @@ window.SETS = {
     "stem": "Which sentence from the text **best** supports the idea that some colors of sunlight reach deeper into the sea than others?",
     "choices": [
      {
-      "t": "\"Outside the window, tiny living lights sparkled in the black water.\"",
-      "why": "This tells about lights made by living things deep in the black water, not sunlight. It does not compare one color of sunlight with another."
+      "t": "\"In the darkness, Beebe saw mysterious fish that made their own light, glowing and flashing as they swam past the window.\"",
+      "why": "This tells about fish that made their own light, not about sunlight. It does not compare one color of sunlight with another."
      },
      {
       "t": "\"At 3,028 feet (923 meters), more than half a mile below the surface, the ball hung in total darkness.\"",
