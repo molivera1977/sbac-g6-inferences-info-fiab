@@ -19,6 +19,56 @@
   const { SETS, TEACHERS, ALL_SETS, setLabel, itemsOf, typeLabel, questionText, multi, gradeFor, normName, show } = A;
   const $ = sel => document.querySelector(sel);
 
+  /* The teacher's order of every question's choices (12/2: the data's own order put the right answer on B and C and gave runs
+     like B B B B B). Teachers see ONE mixed order everywhere — the answer key, the one-page answers, 🖨️ Print the test and
+     Class Scores — and it never changes while the questions stay the same: worked out from the set's name. In each set each
+     letter is right about as often as the others, never three times in a row; "choose two" answers differ from set to set.
+     A sentence list keeps the passage's order. Only the order SHOWN: a student's saved pick stays the data's number. */
+  const teachOrder = new Map();   // a question's list of choices → the data's numbers, in the order teachers see
+  const shownOrder = list => teachOrder.get(list) || list.map((_, i) => i);
+  const placeOf = (list, i) => shownOrder(list).indexOf(i);
+  const byPlace = (list, picks) => picks.slice().sort((a, b) => placeOf(list, a) - placeOf(list, b));
+  (function mixLetters() {
+    const seeded = text => {
+      let h = 2166136261;
+      for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+      return () => {
+        h = (h + 0x6D2B79F5) | 0;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    };
+    const shuffled = (arr, rnd) => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    };
+    const put = (list, right, spots) => {   // the right one(s) in those spots; the others around them, in the data's order
+      const rest = list.map((_, i) => i).filter(i => !right.includes(i)), keep = right.slice();
+      teachOrder.set(list, list.map((_, at) => (spots.includes(at) ? keep.shift() : rest.shift())));
+    };
+    const pairs = new Map();   // how many choices → every two spots, mixed once
+    ALL_SETS.forEach(set => {
+      const rnd = seeded(`letters ${set}`);
+      const lists = itemsOf(set).flatMap(it => (it.type === 'mc' ? [{ list: it.choices, right: it.answer }] : it.pieces ? []
+        : [it.partA, it.partB].map(d => ({ list: d.choices, right: d.answer }))));
+      const start = Math.floor(rnd() * 4), pool = lists.map((_, i) => (i + start) % 4);
+      const runs = a => a.some((x, i) => i > 1 && x === a[i - 1] && x === a[i - 2]);
+      let spots = shuffled(pool, rnd);
+      for (let k = 0; k < 500 && runs(spots); k += 1) spots = shuffled(pool, rnd);
+      lists.forEach((l, i) => put(l.list, [l.right], [spots[i]]));
+      itemsOf(set).filter(it => it.type === 'ms').forEach(it => {
+        const n = it.pieces.length;
+        if (!pairs.has(n)) pairs.set(n, shuffled(Array.from({ length: n }, (_, i) => i).flatMap(i => Array.from({ length: n - i - 1 }, (_, j) => [i, i + j + 1])), seeded(`two of ${n}`)));
+        const two = pairs.get(n).shift();
+        if (two && it.answer.length === 2) put(it.pieces, it.answer, two);
+      });
+    });
+  })();
+  const keyOrder = set => itemsOf(set).map(it => (it.type === 'mc' ? { mc: shownOrder(it.choices) } : it.pieces ? { pieces: shownOrder(it.pieces) }
+    : { A: shownOrder(it.partA.choices), B: shownOrder(it.partB.choices) }));
+
   let tTeacher = '';   // whose class is showing
   let tPin = '';       // kept in memory only, for Refresh
   let tSample = false;
@@ -526,7 +576,7 @@
   /** The right answer of one question, in words (two-part: both parts; select-two: both sections). */
   function rightAnswerText(it) {
     if (it.type === 'mc') return it.choices[it.answer].t;
-    if (it.type === 'ms') return it.answer.map(k => `${k + 1}. ${it.pieces[k].t}`).join(' · ');
+    if (it.type === 'ms') return byPlace(it.pieces, it.answer).map(k => `${placeOf(it.pieces, k) + 1}. ${it.pieces[k].t}`).join(' · ');
     if (it.type === 'hottext') return it.answer.map(k => it.pieces[k].t).join(' · ');
     return `Part A: ${it.partA.choices[it.partA.answer].t} · Part B: ${it.partB.choices[it.partB.answer].t}`;
   }
@@ -536,15 +586,15 @@
   const answersOf = r => {
     try { const a = JSON.parse(r.answers || '{}'); return a && typeof a === 'object' ? a : {}; } catch (e) { return {}; }
   };
-  const L = i => 'ABCD'[i];
-  const pieceLabel = (it, k) => (it.type === 'ms' ? `${k + 1}. ` : `Section ${k + 1}: `) + it.pieces[k].t;
+  const L = (list, i) => 'ABCD'[placeOf(list, i)];
+  const pieceLabel = (it, k) => (it.type === 'ms' ? `${placeOf(it.pieces, k) + 1}. ` : `Section ${k + 1}: `) + it.pieces[k].t;
   /** What one student picked on one question, in words; null when nothing usable was saved for it. */
   function pickedText(it, picked) {
     if (picked == null) return null;
-    if (it.type === 'mc') return Number.isInteger(picked) && it.choices[picked] ? `${L(picked)}. ${it.choices[picked].t}` : null;
-    if (multi(it)) return Array.isArray(picked) && picked.length && picked.every(k => it.pieces[k]) ? picked.map(k => pieceLabel(it, k)).join(' · ') : null;
+    if (it.type === 'mc') return Number.isInteger(picked) && it.choices[picked] ? `${L(it.choices, picked)}. ${it.choices[picked].t}` : null;
+    if (multi(it)) return Array.isArray(picked) && picked.length && picked.every(k => it.pieces[k]) ? byPlace(it.pieces, picked).map(k => pieceLabel(it, k)).join(' · ') : null;
     if (!Array.isArray(picked) || !it.partA.choices[picked[0]] || !it.partB.choices[picked[1]]) return null;
-    return `Part A: ${L(picked[0])}. ${it.partA.choices[picked[0]].t} · Part B: ${L(picked[1])}. ${it.partB.choices[picked[1]].t}`;
+    return `Part A: ${L(it.partA.choices, picked[0])}. ${it.partA.choices[picked[0]].t} · Part B: ${L(it.partB.choices, picked[1])}. ${it.partB.choices[picked[1]].t}`;
   }
   /** The Why for what was picked: the words the student heard after answering. */
   function pickedWhys(it, picked) {
@@ -556,15 +606,15 @@
   function pickCounts(it) {
     const saved = heatDone.map(d => (d.answers[it.id] || [])[1]).filter(p => pickedText(it, p) != null);
     if (it.type === 'mc') {
-      return { saved: saved.length, groups: [{ title: '', rows: it.choices.map((c, i) => ({ label: `${L(i)}. ${c.t}`, n: saved.filter(p => p === i).length, right: i === it.answer })) }] };
+      return { saved: saved.length, groups: [{ title: '', rows: shownOrder(it.choices).map(i => ({ label: `${L(it.choices, i)}. ${it.choices[i].t}`, n: saved.filter(p => p === i).length, right: i === it.answer })) }] };
     }
     if (multi(it)) {
       return { saved: saved.length, groups: [{ title: it.pick === 2 ? 'Each student picked 2.' : '',
-        rows: it.pieces.map((c, k) => ({ label: pieceLabel(it, k), n: saved.filter(p => p.includes(k)).length, right: it.answer.includes(k) })) }] };
+        rows: shownOrder(it.pieces).map(k => ({ label: pieceLabel(it, k), n: saved.filter(p => p.includes(k)).length, right: it.answer.includes(k) })) }] };
     }
     return { saved: saved.length, groups: ['A', 'B'].map((part, j) => {
       const d = it[`part${part}`];
-      return { title: `Part ${part}`, rows: d.choices.map((c, i) => ({ label: `${L(i)}. ${c.t}`, n: saved.filter(p => p[j] === i).length, right: i === d.answer })) };
+      return { title: `Part ${part}`, rows: shownOrder(d.choices).map(i => ({ label: `${L(d.choices, i)}. ${d.choices[i].t}`, n: saved.filter(p => p[j] === i).length, right: i === d.answer })) };
     }) };
   }
   function picksHTML(it) {
@@ -851,8 +901,8 @@
         <p class="kp-credit">${esc(ps.credit)}</p>
       </div>`;
   }
-  const keyChoices = (list, answer) => `<div class="kq-choices">${list.map((c, i) => `<div class="kq-choice${i === answer ? ' right' : ''}">
-      <span class="letter">${'ABCD'[i]}</span><div class="kq-body">${esc(c.t)}${i === answer ? '<div class="kq-note ok">✓ Correct answer</div>' : ''}
+  const keyChoices = (list, answer) => `<div class="kq-choices">${shownOrder(list).map(i => [list[i], i]).map(([c, i]) => `<div class="kq-choice${i === answer ? ' right' : ''}">
+      <span class="letter">${'ABCD'[placeOf(list, i)]}</span><div class="kq-body">${esc(c.t)}${i === answer ? '<div class="kq-note ok">✓ Correct answer</div>' : ''}
       <div class="kq-note"><b>Why:</b> ${esc(c.why)}</div></div></div>`).join('')}</div>`;
 
   function keyItemHTML(it) {
@@ -861,8 +911,8 @@
     if (it.type === 'mc') answer = `${box}<p class="kq-stem">${cue(it.stem)}</p>${keyChoices(it.choices, it.answer)}`;
     else if (multi(it)) {
       const right = it.type === 'ms' ? '✓ Correct answer' : '✓ Correct section';
-      answer = `<p class="kq-stem">${cue(it.stem)}</p><div class="kq-choices${it.type === 'ms' ? ' kq-ms' : ' kq-sents'}">${it.pieces.map((p, k) => `<div class="kq-choice${it.answer.includes(k) ? ' right' : ''}">
-        <span class="letter">${k + 1}</span><div class="kq-body">${esc(p.t)}${it.answer.includes(k) ? `<div class="kq-note ok">${right}</div>` : ''}
+      answer = `<p class="kq-stem">${cue(it.stem)}</p><div class="kq-choices${it.type === 'ms' ? ' kq-ms' : ' kq-sents'}">${shownOrder(it.pieces).map(k => [it.pieces[k], k]).map(([p, k]) => `<div class="kq-choice${it.answer.includes(k) ? ' right' : ''}">
+        <span class="letter">${placeOf(it.pieces, k) + 1}</span><div class="kq-body">${esc(p.t)}${it.answer.includes(k) ? `<div class="kq-note ok">${right}</div>` : ''}
         <div class="kq-note"><b>Why:</b> ${esc(p.why)}</div></div></div>`).join('')}</div>`;
     } else {
       const ex = it.excerpt ? `<div class="kq-excerpt"><b>The question shows these paragraphs:</b>${it.excerpt.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : '';
@@ -878,12 +928,12 @@
 
   /** One question's right answer only, for the one-page answers sheet. */
   function shortAnswer(it) {
-    const letter = i => 'ABCD'[i];
-    if (it.type === 'mc') return `${letter(it.answer)}. ${esc(it.choices[it.answer].t)}`;
-    if (it.type === 'ms') return it.answer.map(k => `${k + 1}. ${esc(it.pieces[k].t)}`).join('<br>');
+    const letter = L;
+    if (it.type === 'mc') return `${letter(it.choices, it.answer)}. ${esc(it.choices[it.answer].t)}`;
+    if (it.type === 'ms') return byPlace(it.pieces, it.answer).map(k => `${placeOf(it.pieces, k) + 1}. ${esc(it.pieces[k].t)}`).join('<br>');
     if (it.type === 'hottext') return it.answer.map(k => `Section ${k + 1}: ${esc(it.pieces[k].t)}`).join('<br>');
-    return `<b>Part A:</b> ${letter(it.partA.answer)}. ${esc(it.partA.choices[it.partA.answer].t)}<br>` +
-      `<b>Part B:</b> ${letter(it.partB.answer)}. ${esc(it.partB.choices[it.partB.answer].t)}`;
+    return `<b>Part A:</b> ${letter(it.partA.choices, it.partA.answer)}. ${esc(it.partA.choices[it.partA.answer].t)}<br>` +
+      `<b>Part B:</b> ${letter(it.partB.choices, it.partB.answer)}. ${esc(it.partB.choices[it.partB.answer].t)}`;
   }
 
   /** The one-page answers sheet for a set: question, passage, skill, right answer. Printed by "Print answers only". */
@@ -905,6 +955,36 @@
     </section>`).join('');
     $('#key-short').innerHTML = shortKeyHTML(set);
   }
+  /* 🖨️ Print the test (12/2): a set's passages and questions with nothing marked. Only what a student reads goes to
+     test-print.js: never an answer, a Why, a reminder or a skill. */
+  const italics = html => html.replace(/\*([^*]+)\*/g, '<i>$1</i>');
+  function printPassage(set, ps, p) {
+    let n = 0;
+    return {
+      title: esc(ps.title), by: ps.subtitle ? esc(ps.subtitle) : '',
+      lines: ps.blocks.map(b => (b.h ? { k: 'head', html: esc(b.h) } : { k: 'p', n: (n += 1), html: italics(esc(b.p)) })),
+      notes: ps.footnotes.map(f => esc(`${f.mark} ${f.word}: ${f.meaning}`)), credit: esc(ps.credit),
+      items: itemsOf(set).filter(it => it.p === p).map(it => ({ n: it.n, parts: printParts(it) }))
+    };
+  }
+  function printParts(it) {
+    const words = list => shownOrder(list).map(i => italics(esc(list[i].t)));
+    const ask = s => (A.stemLines ? A.stemLines(s) : [s]).map(cue);
+    if (it.type === 'mc') return [{ lead: it.lead ? [esc(it.lead)] : [], boxes: it.box ? [esc(it.box)] : [], ask: ask(it.stem), list: words(it.choices) }];
+    if (it.pieces) return [{ ask: [cue(it.stem.replace(/\bClick\b/g, 'Choose'))], list: words(it.pieces), marks: '1' }];   // nothing to click on paper
+    return [{ label: 'Part A', lead: it.intro ? [esc(it.intro)] : [], boxes: it.excerpt ? [it.excerpt.map(t => `<div>${italics(esc(t))}</div>`).join('')] : [], ask: [cue(it.partA.q)], list: words(it.partA.choices) },
+      { label: 'Part B', ask: [cue(it.partB.q)], list: words(it.partB.choices) }];
+  }
+  function renderPrint(set) {
+    document.querySelectorAll('#ptest .key-tab').forEach(t => t.classList.toggle('on', t.dataset.set === set));
+    const { passages } = SETS[set];
+    window.TestPrint.show($('#ptest-body'), {
+      title: `SBAC Practice: Inferences — ${esc(setLabel(set))}`,
+      sub: `Make &amp; Support Inferences · Informational Text · Grade 6 · ${passages.length} passages · ${itemsOf(set).length} questions`,
+      passages: passages.map((ps, p) => printPassage(set, ps, p))
+    });
+  }
+  $('#ptest .key-tabs').innerHTML = ALL_SETS.map(s => `<button type="button" class="key-tab" data-set="${s}">${setLabel(s)}</button>`).join('');
   $('#key .key-tabs').innerHTML = ALL_SETS.map(s => `<button type="button" class="key-tab" data-set="${s}">${setLabel(s)}</button>`).join('');
 
   /* ------------------------------------------------------------ wiring */
@@ -993,6 +1073,10 @@
   });
   window.addEventListener('afterprint', () => document.body.classList.remove('print-short'));
   $('#key-home').addEventListener('click', () => show('teacher'));
+  $('#t-test').addEventListener('click', () => { show('ptest'); renderPrint(ALL_SETS[0]); });
+  document.querySelectorAll('#ptest .key-tab').forEach(t => t.addEventListener('click', () => renderPrint(t.dataset.set)));
+  $('#ptest-print').addEventListener('click', () => window.print());
+  $('#ptest-home').addEventListener('click', () => show('teacher'));
 
   /* Guest view (11/19, share.js): the teacher/admin guest link opens this screen with no PIN, on the sample students
      (invented, labeled "Sample data"), never a real class: real rows come only from the score sheet, with the PIN. */
@@ -1006,5 +1090,5 @@
   }
 
   // the site test checks the heat map against these rows, worked out on its own
-  window.G6Teacher = { sampleRows };
+  window.G6Teacher = { sampleRows, keyOrder };
 })();

@@ -6,7 +6,7 @@
 <title>SBAC Practice: Make &amp; Support Inferences (Informational)</title>
 <!-- tab icon: a plain open book (no name, no initials) -->
 <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=1">
-<link rel="stylesheet" href="style.css?v=g6-1125-tap1">
+<link rel="stylesheet" href="style.css?v=g6-1202-print1">
 </head>
 <body>
 <div class="container">
@@ -193,6 +193,7 @@
         <button type="button" id="t-refresh" class="btn small ghost">Refresh</button>
         <button type="button" id="t-try" class="btn small ghost" aria-expanded="false" aria-controls="t-try-box">👀 Try it as a student</button>
         <button type="button" id="t-key" class="btn small ghost">✅ Answer key</button>
+        <button type="button" id="t-test" class="btn small ghost">🖨️ Print the test</button>
         <button type="button" id="t-home" class="btn small">Back</button>
       </div>
     </div>
@@ -235,6 +236,20 @@
     <div id="key-short" class="key-short"></div>
   </section>
 
+  <!-- TEACHER: PRINT THE TEST (12/2): a set on paper with no answers, to hand out and go over afterward -->
+  <section id="ptest" class="screen" hidden>
+    <div class="key-head">
+      <h2>Print the Test</h2>
+      <div class="key-tabs" role="tablist" aria-label="Set to print"></div>
+      <div class="key-actions">
+        <button type="button" id="ptest-print" class="btn small ghost">🖨️ Print</button>
+        <button type="button" id="ptest-home" class="btn small">← Class Scores</button>
+      </div>
+    </div>
+    <p class="key-intro">No answers are marked. The question numbers and the letters match the Answer key. (On the screen each student gets the questions in a different order, with the choices mixed.)</p>
+    <div id="ptest-body"></div>
+  </section>
+
 </div>
 <!-- guest view (11/19): ?share=<code> — see share.js; loaded first, so this visit's storage and sends are kept apart -->
 <script src="share.js?v=tz1"></script>
@@ -246,6 +261,7 @@
 <script src="kokoro-voice.js?v=ks1116"></script>
 <script src="speech.js?v=g6-1122"></script>
 <script src="app.js?v=g6-1122"></script>
-<script src="teacher.js?v=g6-1125-tap1"></script>
+<script src="test-print.js?v=pt1"></script>
+<script src="teacher.js?v=g6-1202-print1"></script>
 </body>
 </html>
